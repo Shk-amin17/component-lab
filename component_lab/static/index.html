@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Component Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e3a53d'/%3E%3Ccircle cx='12.5' cy='13.5' r='6.5' fill='%23181a1e' opacity='.9'/%3E%3Ccircle cx='22' cy='11' r='4' fill='%23181a1e' opacity='.65'/%3E%3Ccircle cx='18.5' cy='22' r='5.5' fill='%23181a1e' opacity='.78'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="27" height="27"><rect width="32" height="32" rx="6" fill="currentColor"/><circle cx="12.5" cy="13.5" r="6.5" fill="#181a1e" opacity=".9"/><circle cx="22" cy="11" r="4" fill="#181a1e" opacity=".65"/><circle cx="18.5" cy="22" r="5.5" fill="#181a1e" opacity=".78"/></svg>
+      </span>
+      <div class="brand-text">
+        <strong>Component Lab</strong>
+        <span>Connected component object extraction</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn primary" id="btnAdd" type="button"></button>
+      <div class="menu-wrap">
+        <button class="btn" id="btnSamples" type="button" aria-haspopup="true" aria-expanded="false"></button>
+        <div class="menu" id="menuSamples" role="menu" hidden></div>
+      </div>
+      <span class="sep"></span>
+      <button class="btn icon-btn" id="btnTheme" type="button" title="Switch light / dark theme" aria-label="Switch light or dark theme"></button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left: photos + parameters -->
+    <aside class="left" aria-label="Photos and settings">
+      <section class="library">
+        <div class="panel-head">
+          <h2>Photos <span class="count" id="libCount">0</span></h2>
+          <button class="btn sm" id="btnAdd2" type="button"></button>
+        </div>
+        <div class="lib-grid" id="libGrid"></div>
+      </section>
+      <section class="controls-wrap">
+        <div class="preset-row">
+          <label for="presetSel">Preset</label>
+          <select id="presetSel"></select>
+          <button class="btn sm" id="btnReset" type="button" title="Restore every setting to its default"></button>
+        </div>
+        <div class="controls" id="controls"></div>
+      </section>
+    </aside>
+
+    <!-- Centre: viewer + pipeline strip -->
+    <section class="center" aria-label="Viewer">
+      <div class="viewbar">
+        <div class="stage-title">
+          <strong id="stageName">Result</strong>
+          <span id="stageInfo"></span>
+        </div>
+        <div class="view-tools">
+          <button class="btn sm" id="btnSplit" type="button" aria-pressed="false" title="Compare with the original (S)"></button>
+          <span class="sep"></span>
+          <button class="btn icon-btn sm" id="btnZoomOut" type="button" title="Zoom out (−)" aria-label="Zoom out"></button>
+          <button class="zoom-readout" id="zoomReadout" type="button" title="Actual size (0)">100%</button>
+          <button class="btn icon-btn sm" id="btnZoomIn" type="button" title="Zoom in (+)" aria-label="Zoom in"></button>
+          <button class="btn icon-btn sm" id="btnFit" type="button" title="Fit to window (F)" aria-label="Fit to window"></button>
+        </div>
+      </div>
+
+      <div class="viewport" id="viewport">
+        <div class="progress" id="progress" aria-hidden="true"></div>
+        <div class="pane" id="paneA">
+          <div class="pane-tag" id="tagA" hidden>Original</div>
+          <div class="stage" id="stageA"><img id="imgA" alt="" draggable="false"><div class="hl" id="hlA" hidden></div></div>
+        </div>
+        <div class="pane" id="paneB" hidden>
+          <div class="pane-tag" id="tagB"></div>
+          <div class="stage" id="stageB"><img id="imgB" alt="" draggable="false"><div class="hl" id="hlB" hidden></div></div>
+        </div>
+        <div class="empty" id="empty">
+          <div class="empty-inner">
+            <svg class="empty-art" viewBox="0 0 200 110" aria-hidden="true">
+              <circle class="speck" cx="18" cy="20" r="1.4"/><circle class="speck" cx="182" cy="88" r="1.4"/>
+              <circle class="speck" cx="168" cy="22" r="1.1"/><circle class="speck" cx="24" cy="92" r="1.1"/>
+              <circle class="speck" cx="100" cy="12" r="1.1"/>
+              <circle class="blob" cx="46" cy="42" r="22"/>
+              <rect class="blob" x="92" y="22" width="40" height="30" rx="4"/>
+              <ellipse class="blob" cx="146" cy="68" rx="26" ry="19"/>
+              <g class="box b1"><rect x="20" y="16" width="52" height="52" rx="2"/><text x="24" y="14">1</text></g>
+              <g class="box b2"><rect x="88" y="18" width="48" height="38" rx="2"/><text x="92" y="16">2</text></g>
+              <g class="box b3"><rect x="116" y="45" width="60" height="46" rx="2"/><text x="120" y="43">3</text></g>
+            </svg>
+            <h1>Add a photo to start extracting objects</h1>
+            <p>Drop an image anywhere in this window, paste one from your clipboard, or pick a file. Photos stay on this computer.</p>
+            <div class="empty-actions">
+              <button class="btn primary" id="btnAdd3" type="button"></button>
+            </div>
+            <p class="empty-alt">No photo handy? Try a built-in sample:</p>
+            <div class="empty-actions" id="emptySamples"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipe" id="pipe" role="tablist" aria-label="Pipeline stages"></div>
+    </section>
+
+    <!-- Right: results -->
+    <aside class="right" aria-label="Results">
+      <section class="block">
+        <h2>Summary</h2>
+        <dl class="summary" id="summary"></dl>
+      </section>
+      <section class="block">
+        <h2>Histogram <span class="hint" id="histHint"></span></h2>
+        <canvas id="hist" height="84"></canvas>
+      </section>
+      <section class="block table-block">
+        <h2>Objects <span class="count" id="objCount">0</span></h2>
+        <div class="table-wrap">
+          <table class="objects" id="objTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="block selected" id="selectedBlock">
+        <h2>Selected object</h2>
+        <div id="selectedBody"></div>
+      </section>
+      <section class="block export">
+        <h2>Export</h2>
+        <label class="switch-row"><span>Include all photos</span>
+          <span class="switch"><input type="checkbox" id="expAll"><i></i></span></label>
+        <div class="folder-row">
+          <input type="text" id="folderInput" placeholder="extracted_objects" spellcheck="false" aria-label="Folder to save into">
+          <button class="btn primary" id="btnSave" type="button"></button>
+        </div>
+        <div class="export-grid" id="exportGrid"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="status">
+    <span id="statusLeft">No photo loaded</span>
+    <span id="statusRight"></span>
+  </footer>
+
+  <div class="dropzone" id="dropzone" hidden><div>Drop photos to add them</div></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <input type="file" id="fileInput" accept="image/*" multiple hidden>
+  <script src="/static/app.js"></script>
+</body>
+</html>
